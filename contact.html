@@ -44,5 +44,20 @@
 </form>
 </script>
 
+  // Javascript
+  <script>
+    function validateForm() {
+    const fullName = document.getElementById("fullName").value.trim();
+
+    
+      if (fullName.length < 2) {
+        alert("Full Name must be at least 2 characters long.");
+        return false;
+      }
+
+      alert("Form submitted!");
+      return true;
+    }
+  </script>
   
 </body>
