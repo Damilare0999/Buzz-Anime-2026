@@ -5,6 +5,58 @@
 <body>
 <h1> Contacts </h1>
 
+  <form onsubmit="return validateForm()">
+    <label>Full Name:</label><br>
+    <input type="text" id="fullName" required><br><br>
+
+    <label>Email Address:</label><br>
+    <input type="email" id="email" required><br><br>
+
+    <label>Preferred Contact Method:</label><br>
+    <select id="contactMethod" required>
+        <option value="">Select one...</option>
+        <option value="email">Email</option>
+        <option value="phone">Phone</option>
+        <option value="none">None</option>
+    </select><br><br>
+
+    <label>Message:</label><br>
+    <textarea id="message" required></textarea><br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+function validateForm() {
+    let name = document.getElementById("fullName").value;
+    let email = document.getElementById("email").value;
+    let method = document.getElementById("contactMethod").value;
+    let message = document.getElementById("message").value;
+
+    if (name.length < 2) {
+        alert("Please enter your full name.");
+        return false;
+    }
+
+    if (!email.includes("@") || !email.includes(".")) {
+        alert("Please enter a valid email address.");
+        return false;
+    }
+
+    if (method === "") {
+        alert("Please choose a preferred contact method.");
+        return false;
+    }
+
+    if (message.length < 5) {
+        alert("Please enter a longer message.");
+        return false;
+    }
+
+    alert("Form submitted!");
+    return true;
+}
+</script>
 
   
 </body>
