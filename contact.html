@@ -27,35 +27,38 @@
 </form>
 
 <script>
-function validateForm() {
-    let name = document.getElementById("fullName").value;
-    let email = document.getElementById("email").value;
-    let method = document.getElementById("contactMethod").value;
-    let message = document.getElementById("message").value;
+document.getElementById("contactForm").addEventListener("submit", (event) => {
+  let name = document.getElementById("fullName").value;
+  let email = document.getElementById("email").value;
+  let method = document.getElementById("contactMethod").value;
+  let message = document.getElementById("message").value;
 
-    if (name.length < 2) {
-        alert("Please enter your full name.");
-        return false;
-    }
+  if (name.length < 2) {
+    alert("Please enter your full name.");
+    event.preventDefault(); // Stops the form from submitting
+    return;
+  }
 
-    if (!email.includes("@") || !email.includes(".")) {
-        alert("Please enter a valid email address.");
-        return false;
-    }
+  if (!email.includes("@") || !email.includes(".")) {
+    alert("Please enter a valid email address.");
+    event.preventDefault();
+    return;
+  }
 
-    if (method === "") {
-        alert("Please choose a preferred contact method.");
-        return false;
-    }
+  if (method === "") {
+    alert("Please choose a preferred contact method.");
+    event.preventDefault();
+    return;
+  }
 
-    if (message.length < 5) {
-        alert("Please enter a longer message.");
-        return false;
-    }
+  if (message.length < 5) {
+    alert("Please enter a longer message.");
+    event.preventDefault();
+    return;
+  }
 
-    alert("Form submitted!");
-    return true;
-}
+  alert("Form submitted!");
+});
 </script>
 
   
